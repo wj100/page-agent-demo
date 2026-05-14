@@ -1,0 +1,218 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]: 📦
+      - generic [ref=e5]: 订单管理后台
+    - generic [ref=e6]:
+      - button "通知" [ref=e7] [cursor=pointer]: 🔔
+      - generic "当前用户" [ref=e8]: 👤 张三
+  - generic [ref=e9]:
+    - navigation "主导航" [ref=e10]:
+      - button "📋 订单" [ref=e11] [cursor=pointer]
+      - button "📊 统计" [ref=e12] [cursor=pointer]
+      - button "👥 客户" [ref=e13] [cursor=pointer]
+      - button "⚙️ 设置" [ref=e14] [cursor=pointer]
+    - main [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - heading "订单列表" [level=1] [ref=e18]
+          - generic [ref=e19]:
+            - generic [ref=e20]:
+              - generic [ref=e21]: 状态筛选
+              - combobox "状态筛选" [ref=e22]:
+                - option "全部" [selected]
+                - option "已完成"
+                - option "待处理"
+                - option "已取消"
+            - button "+ 新建订单" [ref=e23] [cursor=pointer]
+        - table [ref=e25]:
+          - rowgroup [ref=e26]:
+            - row "订单号 客户 金额 状态 日期 操作" [ref=e27]:
+              - columnheader "订单号" [ref=e28]
+              - columnheader "客户" [ref=e29]
+              - columnheader "金额" [ref=e30]
+              - columnheader "状态" [ref=e31]
+              - columnheader "日期" [ref=e32]
+              - columnheader "操作" [ref=e33]
+          - rowgroup [ref=e34]:
+            - 'row "#001 赵六 ¥337 待处理 2026-05-12 更多操作 #001" [ref=e35]':
+              - cell "#001" [ref=e36]
+              - cell "赵六" [ref=e37]
+              - cell "¥337" [ref=e38]
+              - cell "待处理" [ref=e39]:
+                - generic [ref=e40]: 待处理
+              - cell "2026-05-12" [ref=e41]
+              - 'cell "更多操作 #001" [ref=e42]':
+                - 'button "更多操作 #001" [ref=e44] [cursor=pointer]': ⋮
+            - 'row "#002 吴九 ¥474 已取消 2026-05-11 更多操作 #002" [ref=e45]':
+              - cell "#002" [ref=e46]
+              - cell "吴九" [ref=e47]
+              - cell "¥474" [ref=e48]
+              - cell "已取消" [ref=e49]:
+                - generic [ref=e50]: 已取消
+              - cell "2026-05-11" [ref=e51]
+              - 'cell "更多操作 #002" [ref=e52]':
+                - 'button "更多操作 #002" [ref=e54] [cursor=pointer]': ⋮
+            - 'row "#003 刘二 ¥611 已完成 2026-05-10 更多操作 #003" [ref=e55]':
+              - cell "#003" [ref=e56]
+              - cell "刘二" [ref=e57]
+              - cell "¥611" [ref=e58]
+              - cell "已完成" [ref=e59]:
+                - generic [ref=e60]: 已完成
+              - cell "2026-05-10" [ref=e61]
+              - 'cell "更多操作 #003" [ref=e62]':
+                - 'button "更多操作 #003" [ref=e64] [cursor=pointer]': ⋮
+            - 'row "#004 王五 ¥748 待处理 2026-05-09 更多操作 #004" [ref=e65]':
+              - cell "#004" [ref=e66]
+              - cell "王五" [ref=e67]
+              - cell "¥748" [ref=e68]
+              - cell "待处理" [ref=e69]:
+                - generic [ref=e70]: 待处理
+              - cell "2026-05-09" [ref=e71]
+              - 'cell "更多操作 #004" [ref=e72]':
+                - 'button "更多操作 #004" [ref=e74] [cursor=pointer]': ⋮
+            - 'row "#005 周八 ¥885 已取消 2026-05-08 更多操作 #005" [ref=e75]':
+              - cell "#005" [ref=e76]
+              - cell "周八" [ref=e77]
+              - cell "¥885" [ref=e78]
+              - cell "已取消" [ref=e79]:
+                - generic [ref=e80]: 已取消
+              - cell "2026-05-08" [ref=e81]
+              - 'cell "更多操作 #005" [ref=e82]':
+                - 'button "更多操作 #005" [ref=e84] [cursor=pointer]': ⋮
+            - 'row "#006 陈一 ¥1,022 已完成 2026-05-07 更多操作 #006" [ref=e85]':
+              - cell "#006" [ref=e86]
+              - cell "陈一" [ref=e87]
+              - cell "¥1,022" [ref=e88]
+              - cell "已完成" [ref=e89]:
+                - generic [ref=e90]: 已完成
+              - cell "2026-05-07" [ref=e91]
+              - 'cell "更多操作 #006" [ref=e92]':
+                - 'button "更多操作 #006" [ref=e94] [cursor=pointer]': ⋮
+            - 'row "#007 李四 ¥1,159 待处理 2026-05-06 更多操作 #007" [ref=e95]':
+              - cell "#007" [ref=e96]
+              - cell "李四" [ref=e97]
+              - cell "¥1,159" [ref=e98]
+              - cell "待处理" [ref=e99]:
+                - generic [ref=e100]: 待处理
+              - cell "2026-05-06" [ref=e101]
+              - 'cell "更多操作 #007" [ref=e102]':
+                - 'button "更多操作 #007" [ref=e104] [cursor=pointer]': ⋮
+            - 'row "#008 孙七 ¥1,296 已取消 2026-05-05 更多操作 #008" [ref=e105]':
+              - cell "#008" [ref=e106]
+              - cell "孙七" [ref=e107]
+              - cell "¥1,296" [ref=e108]
+              - cell "已取消" [ref=e109]:
+                - generic [ref=e110]: 已取消
+              - cell "2026-05-05" [ref=e111]
+              - 'cell "更多操作 #008" [ref=e112]':
+                - 'button "更多操作 #008" [ref=e114] [cursor=pointer]': ⋮
+            - 'row "#009 郑十 ¥1,433 已完成 2026-05-04 更多操作 #009" [ref=e115]':
+              - cell "#009" [ref=e116]
+              - cell "郑十" [ref=e117]
+              - cell "¥1,433" [ref=e118]
+              - cell "已完成" [ref=e119]:
+                - generic [ref=e120]: 已完成
+              - cell "2026-05-04" [ref=e121]
+              - 'cell "更多操作 #009" [ref=e122]':
+                - 'button "更多操作 #009" [ref=e124] [cursor=pointer]': ⋮
+            - 'row "#010 张三 ¥1,570 待处理 2026-05-03 更多操作 #010" [ref=e125]':
+              - cell "#010" [ref=e126]
+              - cell "张三" [ref=e127]
+              - cell "¥1,570" [ref=e128]
+              - cell "待处理" [ref=e129]:
+                - generic [ref=e130]: 待处理
+              - cell "2026-05-03" [ref=e131]
+              - 'cell "更多操作 #010" [ref=e132]':
+                - 'button "更多操作 #010" [ref=e134] [cursor=pointer]': ⋮
+            - 'row "#011 赵六 ¥1,707 已取消 2026-05-02 更多操作 #011" [ref=e135]':
+              - cell "#011" [ref=e136]
+              - cell "赵六" [ref=e137]
+              - cell "¥1,707" [ref=e138]
+              - cell "已取消" [ref=e139]:
+                - generic [ref=e140]: 已取消
+              - cell "2026-05-02" [ref=e141]
+              - 'cell "更多操作 #011" [ref=e142]':
+                - 'button "更多操作 #011" [ref=e144] [cursor=pointer]': ⋮
+            - 'row "#012 吴九 ¥1,844 已完成 2026-05-01 更多操作 #012" [ref=e145]':
+              - cell "#012" [ref=e146]
+              - cell "吴九" [ref=e147]
+              - cell "¥1,844" [ref=e148]
+              - cell "已完成" [ref=e149]:
+                - generic [ref=e150]: 已完成
+              - cell "2026-05-01" [ref=e151]
+              - 'cell "更多操作 #012" [ref=e152]':
+                - 'button "更多操作 #012" [ref=e154] [cursor=pointer]': ⋮
+            - 'row "#013 刘二 ¥1,981 待处理 2026-04-30 更多操作 #013" [ref=e155]':
+              - cell "#013" [ref=e156]
+              - cell "刘二" [ref=e157]
+              - cell "¥1,981" [ref=e158]
+              - cell "待处理" [ref=e159]:
+                - generic [ref=e160]: 待处理
+              - cell "2026-04-30" [ref=e161]
+              - 'cell "更多操作 #013" [ref=e162]':
+                - 'button "更多操作 #013" [ref=e164] [cursor=pointer]': ⋮
+            - 'row "#014 王五 ¥2,118 已取消 2026-04-29 更多操作 #014" [ref=e165]':
+              - cell "#014" [ref=e166]
+              - cell "王五" [ref=e167]
+              - cell "¥2,118" [ref=e168]
+              - cell "已取消" [ref=e169]:
+                - generic [ref=e170]: 已取消
+              - cell "2026-04-29" [ref=e171]
+              - 'cell "更多操作 #014" [ref=e172]':
+                - 'button "更多操作 #014" [ref=e174] [cursor=pointer]': ⋮
+            - 'row "#015 周八 ¥2,255 已完成 2026-04-28 更多操作 #015" [ref=e175]':
+              - cell "#015" [ref=e176]
+              - cell "周八" [ref=e177]
+              - cell "¥2,255" [ref=e178]
+              - cell "已完成" [ref=e179]:
+                - generic [ref=e180]: 已完成
+              - cell "2026-04-28" [ref=e181]
+              - 'cell "更多操作 #015" [ref=e182]':
+                - 'button "更多操作 #015" [ref=e184] [cursor=pointer]': ⋮
+            - 'row "#016 陈一 ¥2,392 待处理 2026-04-27 更多操作 #016" [ref=e185]':
+              - cell "#016" [ref=e186]
+              - cell "陈一" [ref=e187]
+              - cell "¥2,392" [ref=e188]
+              - cell "待处理" [ref=e189]:
+                - generic [ref=e190]: 待处理
+              - cell "2026-04-27" [ref=e191]
+              - 'cell "更多操作 #016" [ref=e192]':
+                - 'button "更多操作 #016" [ref=e194] [cursor=pointer]': ⋮
+            - 'row "#017 李四 ¥2,529 已取消 2026-04-26 更多操作 #017" [ref=e195]':
+              - cell "#017" [ref=e196]
+              - cell "李四" [ref=e197]
+              - cell "¥2,529" [ref=e198]
+              - cell "已取消" [ref=e199]:
+                - generic [ref=e200]: 已取消
+              - cell "2026-04-26" [ref=e201]
+              - 'cell "更多操作 #017" [ref=e202]':
+                - 'button "更多操作 #017" [ref=e204] [cursor=pointer]': ⋮
+            - 'row "#018 孙七 ¥2,666 已完成 2026-04-25 更多操作 #018" [ref=e205]':
+              - cell "#018" [ref=e206]
+              - cell "孙七" [ref=e207]
+              - cell "¥2,666" [ref=e208]
+              - cell "已完成" [ref=e209]:
+                - generic [ref=e210]: 已完成
+              - cell "2026-04-25" [ref=e211]
+              - 'cell "更多操作 #018" [ref=e212]':
+                - 'button "更多操作 #018" [ref=e214] [cursor=pointer]': ⋮
+            - 'row "#019 郑十 ¥2,803 待处理 2026-04-24 更多操作 #019" [ref=e215]':
+              - cell "#019" [ref=e216]
+              - cell "郑十" [ref=e217]
+              - cell "¥2,803" [ref=e218]
+              - cell "待处理" [ref=e219]:
+                - generic [ref=e220]: 待处理
+              - cell "2026-04-24" [ref=e221]
+              - 'cell "更多操作 #019" [ref=e222]':
+                - 'button "更多操作 #019" [ref=e224] [cursor=pointer]': ⋮
+            - 'row "#020 张三 ¥2,940 已取消 2026-04-23 更多操作 #020" [ref=e225]':
+              - cell "#020" [ref=e226]
+              - cell "张三" [ref=e227]
+              - cell "¥2,940" [ref=e228]
+              - cell "已取消" [ref=e229]:
+                - generic [ref=e230]: 已取消
+              - cell "2026-04-23" [ref=e231]
+              - 'cell "更多操作 #020" [ref=e232]':
+                - 'button "更多操作 #020" [ref=e234] [cursor=pointer]': ⋮
+  - button "AI 助手" [ref=e235] [cursor=pointer]: ✦

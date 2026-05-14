@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单管理后台 · page-agent-demo</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">📦</span>
+      <span class="brand-name">订单管理后台</span>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="icon-btn" aria-label="通知">🔔</button>
+      <span class="user-chip" aria-label="当前用户">👤 张三</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" role="navigation" aria-label="主导航">
+      <button type="button" class="nav-item active" data-section="orders">📋 订单</button>
+      <button type="button" class="nav-item" data-section="stats">📊 统计</button>
+      <button type="button" class="nav-item" data-section="customers">👥 客户</button>
+      <button type="button" class="nav-item" data-section="settings">⚙️ 设置</button>
+    </aside>
+
+    <main class="main">
+      <section id="section-orders" class="section active">
+        <div class="section-header">
+          <h1 class="section-title">订单列表</h1>
+          <div class="section-actions">
+            <label class="field">
+              <span class="field-label">状态筛选</span>
+              <select id="filter-status" aria-label="状态筛选">
+                <option value="all">全部</option>
+                <option value="已完成">已完成</option>
+                <option value="待处理">待处理</option>
+                <option value="已取消">已取消</option>
+              </select>
+            </label>
+            <button type="button" id="btn-new-order" class="primary-btn">+ 新建订单</button>
+          </div>
+        </div>
+
+        <div class="card-surface">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>订单号</th>
+                <th>客户</th>
+                <th>金额</th>
+                <th>状态</th>
+                <th>日期</th>
+                <th aria-label="操作"></th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>当前筛选条件下没有订单。</div>
+        </div>
+      </section>
+
+      <section id="section-stats" class="section">
+        <div class="section-header">
+          <h1 class="section-title">统计概览</h1>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">订单总数</div>
+            <div class="stat-value" id="stat-total-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">总金额</div>
+            <div class="stat-value" id="stat-total-amount">¥0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">已完成</div>
+            <div class="stat-value" id="stat-completed-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">待处理</div>
+            <div class="stat-value" id="stat-pending-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">已取消</div>
+            <div class="stat-value" id="stat-cancelled-count">0</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="section-customers" class="section">
+        <div class="section-header">
+          <h1 class="section-title">客户（占位）</h1>
+        </div>
+        <div class="card-surface pad">客户管理功能暂未实现。</div>
+      </section>
+
+      <section id="section-settings" class="section">
+        <div class="section-header">
+          <h1 class="section-title">设置（占位）</h1>
+        </div>
+        <div class="card-surface pad">设置功能暂未实现。</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal-new-order" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">新建订单</h2>
+        <button type="button" class="icon-btn" data-close aria-label="关闭">×</button>
+      </div>
+      <form id="form-new-order" class="modal-body" novalidate>
+        <label class="field">
+          <span class="field-label">客户</span>
+          <input type="text" name="customer" required aria-label="客户姓名" placeholder="例如：赵六">
+        </label>
+        <label class="field">
+          <span class="field-label">金额</span>
+          <input type="number" name="amount" min="1" step="1" required aria-label="订单金额" placeholder="例如：888">
+        </label>
+        <label class="field">
+          <span class="field-label">状态</span>
+          <select name="status" aria-label="订单状态">
+            <option value="待处理" selected>待处理</option>
+            <option value="已完成">已完成</option>
+            <option value="已取消">已取消</option>
+          </select>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="secondary-btn" data-close>取消</button>
+          <button type="submit" class="primary-btn">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+  <script src="/sdk/agent-sdk.umd.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (window.MyAgentSDK && typeof window.MyAgentSDK.init === 'function') {
+        window.MyAgentSDK.init()
+      }
+    })
+  </script>
+</body>
+</html>

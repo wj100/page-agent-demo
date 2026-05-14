@@ -1,0 +1,44 @@
+schema: spec-driven
+
+context: |
+  Project: page-agent-demo — A browser-side SDK + local Node service for embedding
+  an AI-driven natural-language control button into any web product.
+
+  Tech stack:
+    - SDK: TypeScript, built with Vite/Rollup into a single UMD bundle, no runtime deps exposed
+    - SDK dep: alibaba/page-agent (@page-agent/core) — client-side GUI agent that converts
+      DOM to text and executes actions via DOM events; MIT licensed; supports
+      OpenAI-compatible LLM endpoints natively
+    - LLM: DeepSeek via OpenAI-compatible protocol (api.deepseek.com/v1)
+    - Server: plain Node.js + express/fastify or stdlib http, single file, three roles:
+      (1) LLM reverse-proxy (injects DEEPSEEK_API_KEY server-side; adds CORS headers)
+      (2) Static hosting for the built SDK bundle (so host products can <script src=...>)
+      (3) Static hosting for the demo fake-SaaS page
+    - Demo page: vanilla HTML + CSS + JS (no framework) — an "order management" fake SaaS
+      with list / filter / create / edit / stats pages to give the agent enough surface
+      to operate on
+    - UI isolation: Shadow DOM for SDK-injected FAB and dialog (prevents host CSS bleed)
+
+  Conventions:
+    - Chinese for user-facing strings; English for code, identifiers, file names
+    - UMD bundle must work from plain <script> tag with no build step in host product
+    - SDK init API must be single-call: MyAgentSDK.init() — all options optional
+    - Proxy URL auto-derived from document.currentScript.src when not specified
+    - DeepSeek API key never appears in browser — only in server-side .env
+
+  Non-goals (explicitly out of scope for v1):
+    - Custom tool registration by host products (deferred; DOM-only for now)
+    - Multi-tenant apikey management / per-user rate limiting on proxy
+    - Production hardening of proxy (HTTPS, auth, prod deployment) — dev/local only
+    - NPM package publishing — UMD served directly from local server is enough
+
+rules:
+  proposal:
+    - "Keep under 400 words"
+    - "Always include explicit Non-goals section"
+  design:
+    - "Reference file paths under page-agent-demo/ (the repo root)"
+    - "Show all public API shapes with TypeScript types"
+  tasks:
+    - "Each task atomic - one deliverable, clear acceptance criterion"
+    - "Group tasks by module (server, sdk, demo) so they can be parallelized or handed off independently"

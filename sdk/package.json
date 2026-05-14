@@ -1,0 +1,21 @@
+{
+  "name": "@page-agent-demo/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser SDK: injects a FAB + chat dialog that controls the host page via natural language (built on @page-agent/core).",
+  "type": "module",
+  "main": "dist/agent-sdk.umd.js",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "dependencies": {
+    "@page-agent/core": "1.8.2",
+    "@page-agent/page-controller": "1.8.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "vite": "^5.4.0"
+  }
+}

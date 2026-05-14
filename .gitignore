@@ -1,0 +1,11 @@
+node_modules/
+.env
+sdk/dist/
+.DS_Store
+.superpowers/
+
+*.log
+npm-debug.log*
+
+.vscode/
+.idea/

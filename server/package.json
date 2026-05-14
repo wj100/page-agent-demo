@@ -1,0 +1,17 @@
+{
+  "name": "@page-agent-demo/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Node service: LLM reverse-proxy + static hosting for SDK bundle and demo page.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}
